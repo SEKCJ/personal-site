@@ -1,0 +1,91 @@
+export const meta = {
+  tagline: 'Fluent in English, native Spanish speaker'
+}
+
+{/* Public version: no phone number. Name and contact links come from src/lib/site.ts. No client names or identifying client details. */}
+
+## Summary
+
+DevOps and platform engineer with 6+ years building and running AWS infrastructure for .NET and Node.js services. I own the path from code to production: Terraform and CloudFormation, CI/CD, release governance under SOC 2, vulnerability management across 136 repositories, and incident response for client platforms under SOC 2, HIPAA and GovRAMP requirements. I build internal tools that remove manual work, including an ops platform leadership used to manage 20 clients.
+
+## Skills
+
+**Cloud & Infrastructure:** AWS (ECS, ECR, Lambda, Aurora, Route 53, SQS, SNS, RDS, S3, CloudFront, CloudWatch, IAM, VPC, VPC endpoints, ACM, Systems Manager), Azure, Terraform, CloudFormation, Serverless Framework, Docker
+
+**CI/CD, Release & Security:** Bitbucket Pipelines, GitHub Actions, Jira release management, SOC 2 change control, iOS and Android store releases, Dependency-Track, SBOMs, vulnerability remediation, DNS and TLS
+
+**Languages, Data & Tools:** C#, .NET 6–10 and .NET Framework, TypeScript, JavaScript, Node.js, React, Vite, React Native, PowerShell, Bash, SQL, Aurora PostgreSQL, SQL Server, Redis, Firebase, n8n, Power BI, Zendesk, Jira
+
+## Experience
+
+<Org name='Key Systems Consulting' detail='keysys.io'>
+
+<Role title='Support Operations Specialist' dates='January 2025 to December 2026'>
+
+- Built an internal ops platform (React, .NET API, AWS, Terraform) integrating Zendesk, Jira, QuickBooks, Bitbucket and Dependency-Track to track profitability and security across ~20 clients and 136 repositories; leadership used it to decide where to stop absorbing unbilled work
+- Replaced a half-day manual vulnerability review with one dashboard showing outstanding findings and scan freshness per client, on-demand SBOM scans through Bitbucket Pipelines, batch status exports and one-click Jira remediation tickets
+- Owned vulnerability management for the organization: made Dependency-Track SBOM scanning standard for every client and wrote a PowerShell tool that generated SBOMs recursively across monorepos and projects without CI
+- Ran release governance for the whole organization under SOC 2: Jira releases, client UAT sign-off, CTO and DevOps approval for internal products, and production deploys prepared so the approver's deploy was a single step
+- Managed all support requests for the organization across ~20 clients: administered Zendesk, triaged under severity-tiered SLAs from one business day to two weeks, linked every billable ticket to Jira and escalated work to the right team
+- Led .NET 6/8 → 10 upgrades across four platforms, including microservices and identity APIs, plus a legacy .NET Framework 4.x → 4.8 upgrade, for healthcare, insurance and banking clients (HIPAA)
+- Designed an idempotent processing ledger for a banking transaction pipeline into a third-party AML monitoring platform under a one-business-day SLA, ending duplicate customer cases on re-runs; after the move from Lambda to n8n, 10K-transaction batches finished in about a day instead of several
+- Handled after-hours and weekend incident response, including security incidents and critical outages; for example, contained an attempted Drupal installer exploit on a client app connected to sensitive government records, audited access, patched core and promoted the fix through dev, test and live, with no sensitive data accessed
+- Diagnosed failures across client and vendor systems, including a core-banking SFTP/SOAP integration and auth emails blocked by a client's mail filter, fixed with a DNS-verified custom sending domain
+- Rebuilt the Power BI data model for sprint analytics across 6 engineering teams and reported trends to leadership every sprint
+
+</Role>
+
+<Role title='DevOps Engineer' dates='December 2023 to January 2025'>
+
+- Wrote reusable Terraform modules and CloudFormation templates provisioning ECS, RDS, IAM, VPC networking, secrets and CloudFront for client platforms, deployed through Bitbucket Pipelines
+- Took a full-stack product (React, .NET API, Node.js, React Native) from infrastructure to App Store and Google Play release: Xcode and Gradle builds, signing, Firebase Auth with Google and Apple sign-in, and FCM plus SQS notifications (~1,000 downloads)
+- Diagnosed production issues across infrastructure, containerized .NET APIs and third-party integrations, working from logs with developers to find root causes, and set up CloudWatch alerting
+- Ran Aurora PostgreSQL for client platforms: SOC 2 backups, engine version upgrades and the Terraform version syncs they required; configured Route 53 DNS so VPN users could reach internal company domains
+- Built a Slack backup bot (Node.js on Lambda, S3) that archived the signed-contracts channel for business continuity
+
+</Role>
+
+</Org>
+
+<Org name='JWEB Development & IT Services' detail='jwebdevelopment.com'>
+
+<Role title='Software Developer II | DevOps Engineer' dates='November 2021 to December 2023'>
+
+- Led the rebuild of the Webhooks.io routing engine (~100K messages a day): replaced a hand-scaled fleet of up to ~50 EC2 instances driven by a JSON server list with SQS-fed, Promise-based workers on ECS
+- Designed and published an npm package that processed multiple queues and client accounts in parallel and managed the related AWS services
+- Ran the AWS side of a Node.js serverless stack (Serverless Framework v3): Lambda, API Gateway, SQS, nested CloudFormation stacks and IAM management
+- Built CI/CD with GitHub Actions for back-end services, React apps and npm packages, including deployment keys and secrets, and oversaw pipeline deployments with my manager
+- Owned troubleshooting and support for the team's Node.js applications, and built CloudWatch monitoring and alarms with scheduled log queries
+
+</Role>
+
+<Role title='Junior Developer' dates='May 2020 to November 2021'>
+
+- Built React consoles, serverless APIs, a real-time WebSocket server, an Electron desktop app and a Chrome extension for client products
+
+</Role>
+
+</Org>
+
+## Education
+
+<Org name='Innovate Bham' detail='Birmingham, AL'>
+
+<Role title='Full Stack Software Development' dates='Graduated April 2020'>
+
+- Covalence-based bootcamp specializing in full stack development, mobile apps and database administration
+
+</Role>
+
+</Org>
+
+<Org name='Middle Tennessee State University' detail='Murfreesboro, TN'>
+
+<Role title='Mechatronics Engineering student, 44 credit hours completed' dates='Attended 2018–2019'>
+
+- Engineering: Computer Science I (Python programming), Engineering Design (Autodesk Inventor)
+- Honors: Dean's List, MTSU Scholars Academy All Star Award
+
+</Role>
+
+</Org>
