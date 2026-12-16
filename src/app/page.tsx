@@ -1,7 +1,4 @@
+// Placeholder until step 3. Pages render inside the layout's <main>, so no <main> here.
 export default function Home () {
-  return (
-    <main>
-      <div>Hello world!</div>
-    </main>
-  )
+  return <p>Hello world!</p>
 }
