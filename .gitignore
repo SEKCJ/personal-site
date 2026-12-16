@@ -73,3 +73,9 @@ terraform.rc
 /.claude/
 CLAUDE.md
 CLAUDE.local.md
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/

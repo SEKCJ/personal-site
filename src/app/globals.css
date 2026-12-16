@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+/* dark: variants follow a .dark class on <html> (set by the theme script/toggle)
+   instead of Tailwind's default prefers-color-scheme media query */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    /* Native form controls and scrollbars follow the theme too */
+    color-scheme: dark;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sky-600);
+    outline-offset: 2px;
+  }
+}
