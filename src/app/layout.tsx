@@ -22,12 +22,12 @@ export default function RootLayout ({ children }: LayoutProps<'/'>) {
       <body className='flex min-h-dvh flex-col bg-white text-neutral-900 antialiased dark:bg-neutral-950 dark:text-neutral-100'>
         <a
           href='#main'
-          className='sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow dark:focus:bg-neutral-900'
+          className='print:hidden sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:shadow dark:focus:bg-neutral-900'
         >
           Skip to content
         </a>
         <SiteHeader />
-        <main id='main' className='mx-auto w-full max-w-3xl flex-1 px-4 py-10'>
+        <main id='main' className='mx-auto w-full max-w-3xl flex-1 px-4 py-10 print:max-w-none print:p-0'>
           {children}
         </main>
         <SiteFooter />

@@ -5,7 +5,7 @@ import { ThemeToggle } from './theme-toggle'
 
 export function SiteHeader () {
   return (
-    <header className='border-b border-neutral-200 dark:border-neutral-800'>
+    <header className='print:hidden border-b border-neutral-200 dark:border-neutral-800'>
       <div className='mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-3'>
         <Link href='/' className='rounded font-semibold tracking-tight'>
           {site.name}

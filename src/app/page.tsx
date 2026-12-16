@@ -1,23 +1,28 @@
+import type { MDXComponents } from 'mdx/types'
 import Link from 'next/link'
 import { ContactLinks } from '@/components/contact-links'
-import { home } from '@/lib/site'
+import { getHome } from '@/lib/home'
 
 const buttonBase = 'inline-flex items-center rounded-md px-4 py-2 text-sm font-medium'
 
-export default function HomePage () {
+// Overrides the global mdx-components styles for this page only: the intro is larger
+// than body text in a case study
+const introComponents: MDXComponents = {
+  p: props => <p className='text-lg leading-relaxed text-neutral-700 dark:text-neutral-300' {...props} />
+}
+
+export default async function HomePage () {
+  const { meta, Intro } = await getHome()
+
   return (
     <section aria-labelledby='headline' className='flex flex-col gap-6'>
       <h1 id='headline' className='text-3xl font-semibold tracking-tight text-balance sm:text-4xl'>
-        {home.headline}
+        {meta.headline}
       </h1>
 
-      {home.intro.map(paragraph => (
-        <p key={paragraph} className='text-lg leading-relaxed text-neutral-700 dark:text-neutral-300'>
-          {paragraph}
-        </p>
-      ))}
+      <Intro components={introComponents} />
 
-      <p className='font-medium'>{home.lookingFor}</p>
+      <p className='font-medium'>{meta.lookingFor}</p>
 
       <div className='flex flex-wrap gap-3'>
         <Link
