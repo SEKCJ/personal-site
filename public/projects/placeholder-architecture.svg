@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Architecture diagram placeholder">
+  <rect width="800" height="450" fill="#ffffff"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-dasharray="10 8"/>
+  <text x="400" y="215" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#525252">Architecture diagram</text>
+  <text x="400" y="255" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" fill="#737373">Placeholder: export an SVG from draw.io or Excalidraw</text>
+</svg>

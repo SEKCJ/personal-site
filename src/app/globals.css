@@ -1,17 +1,32 @@
 @import "tailwindcss";
 
 /* dark: variants follow a .dark class on <html> (set by the theme script/toggle)
-   instead of Tailwind's default prefers-color-scheme media query */
-@custom-variant dark (&:where(.dark, .dark *));
+   instead of Tailwind's default prefers-color-scheme media query. Screen only:
+   printing from dark mode must not produce white text on an unprinted background. */
+@custom-variant dark {
+  @media screen {
+    &:where(.dark, .dark *) {
+      @slot;
+    }
+  }
+}
+
+/* US Letter for the resume PDF and for anyone printing a page */
+@page {
+  size: letter;
+  margin: 0.5in 0.6in;
+}
 
 @layer base {
   html {
     color-scheme: light;
   }
 
-  html.dark {
-    /* Native form controls and scrollbars follow the theme too */
-    color-scheme: dark;
+  @media screen {
+    html.dark {
+      /* Native form controls and scrollbars follow the theme too */
+      color-scheme: dark;
+    }
   }
 
   :focus-visible {
