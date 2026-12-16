@@ -73,6 +73,8 @@ terraform.rc
 /.claude/
 CLAUDE.md
 CLAUDE.local.md
+# Written by `next dev` for AI coding agents; kept out of the public repo
+AGENTS.md
 
 # playwright
 /test-results/

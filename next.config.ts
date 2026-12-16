@@ -1,3 +1,4 @@
+import createMDX from '@next/mdx'
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
@@ -17,4 +18,8 @@ const nextConfig: NextConfig = {
   }
 }
 
-export default nextConfig
+// Compiles .mdx imports at build time. MDX files are imported by pages, not used
+// as routes, so pageExtensions stays at the default.
+const withMDX = createMDX()
+
+export default withMDX(nextConfig)
