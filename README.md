@@ -125,20 +125,20 @@ All third-party Actions are pinned to full commit SHAs, with the version in a co
 
 **Dependency updates:** Dependabot (`.github/dependabot.yml`) opens weekly PRs for npm, GitHub Actions and the Terraform provider. Minor and patch updates are grouped into one PR per ecosystem; major versions get their own. npm and Actions releases must be a week old before they're proposed (security fixes aren't delayed). CI runs on every Dependabot PR. In the repo settings, also turn on Dependabot alerts, Dependabot security updates, and secret scanning with push protection.
 
-**One-time GitHub setup** (after `terraform apply`), in the repo's *Settings > Secrets and variables > Actions > Variables*:
+**One-time GitHub setup** (after `terraform apply`), in the repo's *Settings > Secrets and variables > Actions > Secrets*:
 
-| Variable | Value |
+| Secret | Value |
 | --- | --- |
 | `AWS_DEPLOY_ROLE_ARN` | `terraform output -raw deploy_role_arn` |
 | `AWS_REGION` | `us-east-2` |
 | `AWS_SITE_BUCKET` | `terraform output -raw bucket_name` |
 | `AWS_CLOUDFRONT_DISTRIBUTION_ID` | `terraform output -raw distribution_id` |
 
-And one **secret** (*Secrets* tab, plus *Dependabot* secrets): `CONFIDENTIAL_TERMS`, the contents of your `.confidential-terms.txt`.
+Plus `CONFIDENTIAL_TERMS`, the contents of your `.confidential-terms.txt` (one term per line), added twice: as an Actions secret and as a *Dependabot* secret, because Dependabot PRs can't read Actions secrets.
 
 The deploy also refuses to run if `src/lib/site.ts` contains a `placeholder` value, so a stand-in contact detail can never go live.
 
-These are variables, not secrets: none of them grant access on their own. Only workflow runs on `main` of the repository named in `terraform.tfvars` can assume the role. The deploy job fails early with a clear message if any are missing.
+None of them grant access on their own, but they're stored as secrets so the public Actions logs mask them (the role ARN contains the account ID). Only workflow runs on `main` of the repository named in `terraform.tfvars` can assume the role. The deploy job fails early with a clear message if any are missing.
 
 Recommended: protect `main` (require pull requests and the CI checks to pass), since every merge deploys.
 
@@ -188,7 +188,7 @@ You need an AWS profile with admin rights (IAM Identity Center recommended: `aws
      --event-object fileb://<(echo '{"version":"1.0","context":{"eventType":"viewer-request"},"viewer":{"ip":"1.2.3.4"},"request":{"method":"GET","uri":"/projects","headers":{"host":{"value":"www.caesarjr.com"}},"querystring":{},"cookies":{}}}')
    ```
    Expect a 301 to `https://caesarjr.com/projects`.
-6. Set the four GitHub variables (see CI/CD), merge to `main`, and watch the deploy.
+6. Set the four GitHub secrets (see CI/CD), merge to `main`, and watch the deploy.
 7. `terraform plan` should report no changes.
 
 ### Email (hello@caesarjr.com)

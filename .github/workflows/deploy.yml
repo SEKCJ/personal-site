@@ -31,10 +31,11 @@ jobs:
       contents: read
       id-token: write # GitHub OIDC token, exchanged for short-lived AWS credentials
     env:
-      # Repository variables (Settings > Secrets and variables > Actions > Variables),
-      # values from `terraform output` in infra/site
-      AWS_SITE_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
-      AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+      # Repository secrets (Settings > Secrets and variables > Actions > Secrets),
+      # values from `terraform output` in infra/site. Secrets rather than variables
+      # so the public Actions logs mask them (the role ARN carries the account ID)
+      AWS_SITE_BUCKET: ${{ secrets.AWS_SITE_BUCKET }}
+      AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -44,14 +45,14 @@ jobs:
             [ -n "$(printenv "VAR_$name")" ] || echo "$name"
           done)
           if [ -n "$missing" ]; then
-            echo "::error::Missing repository variables: $(echo $missing)"
+            echo "::error::Missing repository secrets: $(echo $missing)"
             exit 1
           fi
         env:
-          VAR_AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          VAR_AWS_REGION: ${{ vars.AWS_REGION }}
-          VAR_AWS_SITE_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
-          VAR_AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+          VAR_AWS_DEPLOY_ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          VAR_AWS_REGION: ${{ secrets.AWS_REGION }}
+          VAR_AWS_SITE_BUCKET: ${{ secrets.AWS_SITE_BUCKET }}
+          VAR_AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
 
       # site.email is a placeholder until the dedicated inbox exists; a mailto to
       # someone else's address must never go live
@@ -71,8 +72,8 @@ jobs:
       - name: Assume deploy role (OIDC)
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
           role-session-name: github-deploy-${{ github.run_id }}
           mask-aws-account-id: true
 
