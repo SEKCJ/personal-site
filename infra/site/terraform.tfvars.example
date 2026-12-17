@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (gitignored) and fill in
+alert_email       = "you@example.com"
+github_repository = "SEKCJ/your-repo-name"
+
+# Defaults, override if needed
+# domain_name        = "caesarjr.com"
+# region             = "us-east-2"
+# monthly_budget_usd = 5
+# email_forwarding   = true
+# github_branch      = "main"
