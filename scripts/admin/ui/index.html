@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case studies · local admin</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>Case studies <span class="muted">· local admin</span></h1>
+    <p class="muted">Saves to <code>content/projects/</code>. Preview with <code>npm run dev</code>; deploy by committing and merging as usual.</p>
+    <p id="terms-warning" class="alert" hidden>No blocked terms loaded, so client names can't be caught. Create <code>.confidential-terms.txt</code> and restart the admin. Saving is disabled until then.</p>
+  </header>
+
+  <main class="layout">
+    <nav aria-label="Case studies" class="sidebar">
+      <button type="button" id="new-project" class="primary">+ New case study</button>
+      <ul id="project-list" class="project-list"></ul>
+    </nav>
+
+    <section class="editor-area">
+      <p id="empty" class="muted">Pick a case study or start a new one.</p>
+      <div id="notice" class="alert" role="status" hidden></div>
+
+      <form id="editor" hidden novalidate>
+        <h2 id="editor-heading">New case study</h2>
+
+        <fieldset>
+          <legend>Basics</legend>
+          <label>Title <input id="title" required maxlength="120" autocomplete="off"></label>
+          <label>Slug <span class="hint">URL: /projects/<b id="slug-preview">…</b>/ · can't be changed after the first save</span>
+            <input id="slug" required maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" autocomplete="off" spellcheck="false">
+          </label>
+          <label>Summary <span class="hint">One sentence on the outcome; shown on the card and in link previews</span>
+            <textarea id="summary" rows="2" maxlength="300"></textarea>
+          </label>
+          <label>Client <span class="hint">Generic only: "a banking client", "an internal platform"</span>
+            <input id="client" maxlength="120" autocomplete="off">
+          </label>
+          <label>Stack <span class="hint">Comma-separated: TypeScript, AWS SQS, Terraform</span>
+            <input id="stack" autocomplete="off">
+          </label>
+          <label>Order <span class="hint">Lower shows first on /projects/</span>
+            <input id="order" type="number" step="1" inputmode="numeric">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Links <span class="hint">Optional: live app, repository, write-up. https:// URLs or site paths like /resume/</span></legend>
+          <ul id="links" class="links"></ul>
+          <button type="button" id="add-link">+ Add link</button>
+        </fieldset>
+
+        <fieldset id="sections">
+          <legend>Sections <span class="hint">Markdown: blank line between paragraphs, "- " for bullets, ### for sub-headings, **bold**, [text](https://…)</span></legend>
+        </fieldset>
+
+        <fieldset>
+          <legend>Architecture diagram <span class="hint">Optional; shown at the end of "What I did". SVG preferred; 2 MB max</span></legend>
+          <label>Image <input id="diagram-file" type="file" accept=".svg,.png,.jpg,.jpeg,.webp"></label>
+          <div id="diagram-fields" hidden>
+            <img id="diagram-preview" alt="Uploaded diagram preview">
+            <p class="muted">File: <code id="diagram-src"></code></p>
+            <label>Alt text <span class="hint">Describe the architecture in one sentence for screen readers</span>
+              <input id="diagram-alt" maxlength="250" autocomplete="off">
+            </label>
+            <label>Caption <span class="hint">Optional</span>
+              <input id="diagram-caption" maxlength="200" autocomplete="off">
+            </label>
+            <button type="button" id="remove-diagram">Remove diagram</button>
+          </div>
+          <p id="diagram-warning" class="warning" hidden></p>
+        </fieldset>
+
+        <section aria-labelledby="checks-heading" class="checks">
+          <h3 id="checks-heading">Checks</h3>
+          <ul id="checks" aria-live="polite"><li class="muted">Checking as you type…</li></ul>
+        </section>
+
+        <div class="actions">
+          <button type="submit" id="save" class="primary" disabled>Save</button>
+          <a id="check-summary" href="#checks-heading" class="check-summary">Checking…</a>
+          <p id="status" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
