@@ -1,0 +1,83 @@
+name: CI
+
+# Every pull request, and called by deploy.yml before each deploy. Builds once
+# and uploads out/ so the deploy ships exactly the files that were tested.
+on:
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    name: Lint, type-check, build, smoke tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run lint
+
+      - run: npm run typecheck
+
+      # The build prints the resume PDF with Chromium, so install it first
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - run: npm run build
+
+      - run: npm run test:e2e
+        env:
+          # Private list for e2e/confidentiality.spec.ts; the test fails if it's empty.
+          # Dependabot PRs read Dependabot secrets, so add it there too.
+          CONFIDENTIAL_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
+
+      - name: Upload static export
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-out
+          path: out/
+          if-no-files-found: error
+          retention-days: 7
+
+  terraform:
+    name: Terraform fmt and validate (${{ matrix.stack }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        stack: [bootstrap, site]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Read pinned Terraform version
+        id: tf
+        run: echo "version=$(cat .terraform-version)" >> "$GITHUB_OUTPUT"
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ steps.tf.outputs.version }}
+          terraform_wrapper: false
+
+      - run: terraform fmt -check -recursive
+        working-directory: infra
+
+      # No backend and no AWS credentials: checks the configuration only
+      - run: terraform init -backend=false -input=false
+        working-directory: infra/${{ matrix.stack }}
+
+      - run: terraform validate
+        working-directory: infra/${{ matrix.stack }}

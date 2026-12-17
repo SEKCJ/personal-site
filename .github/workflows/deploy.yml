@@ -1,0 +1,79 @@
+name: Deploy
+
+# Merges to main: run CI, then publish its tested out/ to S3 and refresh CloudFront.
+# Terraform is never applied here; infrastructure changes are made by hand.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, and never cancel one halfway through a sync
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    secrets: inherit # CONFIDENTIAL_TERMS for the confidentiality check
+
+  deploy:
+    name: Publish to S3 and CloudFront
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    # The IAM role trusts only refs/heads/main; skip cleanly on other refs
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token, exchanged for short-lived AWS credentials
+    env:
+      # Repository variables (Settings > Secrets and variables > Actions > Variables),
+      # values from `terraform output` in infra/site
+      AWS_SITE_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
+      AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check deploy settings
+        run: |
+          missing=$(for name in AWS_DEPLOY_ROLE_ARN AWS_REGION AWS_SITE_BUCKET AWS_CLOUDFRONT_DISTRIBUTION_ID; do
+            [ -n "$(printenv "VAR_$name")" ] || echo "$name"
+          done)
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository variables: $(echo $missing)"
+            exit 1
+          fi
+        env:
+          VAR_AWS_DEPLOY_ROLE_ARN: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          VAR_AWS_REGION: ${{ vars.AWS_REGION }}
+          VAR_AWS_SITE_BUCKET: ${{ vars.AWS_SITE_BUCKET }}
+          VAR_AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+
+      # site.email is a placeholder until the dedicated inbox exists; a mailto to
+      # someone else's address must never go live
+      - name: Refuse placeholder contact details
+        run: |
+          if grep -n "placeholder" src/lib/site.ts; then
+            echo "::error file=src/lib/site.ts::Replace the placeholder values in site.ts before deploying"
+            exit 1
+          fi
+
+      - name: Download tested static export
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-out
+          path: out/
+
+      - name: Assume deploy role (OIDC)
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          role-session-name: github-deploy-${{ github.run_id }}
+          mask-aws-account-id: true
+
+      - run: scripts/deploy.sh
