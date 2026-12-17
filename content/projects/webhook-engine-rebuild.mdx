@@ -1,31 +1,46 @@
 export const meta = {
   title: 'Webhooks.io routing engine rebuild',
-  summary: 'TODO: one sentence on the outcome, for the card and link previews.',
-  client: 'TODO: generic description, e.g. a healthcare payment platform',
-  stack: ['TODO'],
-  order: 1
+  summary: 'Rebuilt a webhook-routing engine handling about 100K messages a day around SQS queues and containerized workers, replacing a hand-scaled fleet of up to 50 EC2 servers.',
+  client: 'Webhooks.io, a JWEB product (Lead Developer)',
+  stack: ['TypeScript', 'Node.js', 'Amazon SQS', 'Amazon ECS', 'Amazon ECR', 'Couchbase', 'Redis', 'Amazon OpenSearch'],
+  order: 1,
+  links: [
+    { label: 'butler-aws on npm', href: 'https://www.npmjs.com/package/@jweb-development/butler-aws' }
+  ]
 }
 
 {/* Confidentiality: no client names, client code, screenshots or data. */}
 
 ## Problem
 
-TODO: what was broken or missing, and who it hurt.
+Webhooks.io routes webhook traffic between sources and destinations using recipes: rules that transform and forward each message. The legacy engine pushed work to a fixed set of EC2 servers listed in a JSON config file. Scaling meant editing that list and adding servers by hand, up to about 50 at peak.
+
+At around 100K messages a day for enterprise customers, the engine hit a throughput bottleneck. Its control flow was built on the callback-based async library, which made the code hard to change safely.
 
 ## Constraints
 
-TODO: what you couldn't change: deadlines, compliance, legacy systems, team size, budget.
+- Existing third-party integrations had to keep working through the migration.
+- I took over a running production system, not a blank page: customers' traffic couldn't stop while it changed.
+- The new design had to follow the company's standards for how AWS services were set up and used.
 
 ## What I did
 
-TODO: your decisions and the work, in a few short paragraphs or bullets.
+I took over the project as lead developer and rebuilt the engine around queues.
+
+- **Pull instead of push.** Moved message processing onto Amazon SQS. Workers take messages from queues instead of the API pushing work to servers it has to know about.
+- **A shared library for the workers.** Designed and published an npm package, butler-aws, that processes multiple queues and client accounts in parallel and manages the related AWS services to company standards.
+- **Containers on ECS.** Ran the new engine as containers on ECS, so scaling means running more containers. The hand-maintained server list went away.
+- **Modern concurrency.** Replaced the callback-based async library with native Promises.
+- **No broken integrations.** Kept existing third-party integrations working through the migration.
 
 <Diagram
-  src='/projects/placeholder-architecture.svg'
-  alt='TODO: describe the architecture in one sentence for screen readers'
-  caption='TODO: architecture caption'
+  src='/projects/webhook-engine-rebuild/architecture.svg'
+  alt='Before: the API looks up a hand-edited JSON list and dispatches to up to 50 EC2 servers. After: the API enqueues messages in SQS, ECS workers using the butler-aws package poll the queues and deliver to destinations.'
+  caption='Before and after: from a fixed server list to queues and containerized workers'
 />
 
 ## Result
 
-TODO: measurable outcomes where you have them (latency, error rate, deploy frequency, cost).
+- Removed the throughput bottleneck at about 100K messages a day.
+- Scaling became a matter of adding containers, instead of provisioning servers and editing a config file.
+- The queue-processing library is published on npm, so other services could reuse the same pattern.

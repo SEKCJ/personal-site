@@ -1,0 +1,47 @@
+export const meta = {
+  title: 'Release management under SOC 2, and .NET 6 to 10 upgrades',
+  summary: 'Ran release governance for every production release in the organization under SOC 2 controls, and led Integration Manager\'s .NET 6 → 8 → 10 upgrades through it.',
+  client: 'Key Systems Consulting: Integration Manager and client applications across six engineering teams',
+  stack: ['.NET', 'Terraform', 'AWS CloudFormation', 'AWS Lambda', 'Bitbucket Pipelines', 'Jira', 'Firebase'],
+  order: 4
+}
+
+{/* Confidentiality: no client names, client code, screenshots or data. */}
+
+## Problem
+
+Production releases across the organization's teams needed consistent controls for SOC 2: who tested a change, who approved it, and who deployed it. At the same time, Integration Manager, Key Systems' internal integration platform built in .NET end to end, needed to move from .NET 6 to a supported version.
+
+## Constraints
+
+- **Separation of duties.** The person preparing a release can't also be the one who approves and deploys it to production.
+- **Different approvers.** Client products need client sign-off after UAT; internal products have no client.
+- **Six engineering teams** with their own project managers and schedules.
+- AI-assisted code migrations needed careful validation before they reached a client.
+
+## What I did
+
+### Release management
+
+- Owned releases from development to UAT to production: client UAT, sign-off and deployment scheduling.
+- Required client sign-off, attached to the release in Jira, before any promotion to production. For internal products with no client, got CTO and DevOps sign-off after UAT.
+- Prepared production releases so the DevOps approver's deploy was a single step: pipelines, secrets and infrastructure ready in advance.
+- Required a deployment confirmation for every production release across the organization, and sent a weekly release report to my manager.
+- Led post-deployment issue response and fixed urgent production problems.
+
+### .NET 6 → 8 → 10 upgrades
+
+- Led Integration Manager's upgrades across its API and UI: dev-to-UAT promotion, Terraform and CloudFormation changes, environment and code fixes, and client testing.
+- Owned validation and deployment of AI-assisted code migrations. A developer on the team built the Claude-based migration workflow; I took each morning's migrated code, deployed it for testing, fixed what I could and escalated larger rework.
+
+<Diagram
+  src='/projects/soc2-release-management/architecture.svg'
+  alt='Changes move from development to UAT, then to sign-off in Jira by the client or by the CTO and DevOps for internal products, then a prepared release is deployed to production by the DevOps approver, followed by a deployment confirmation and a weekly release report.'
+  caption='Every production release: tested, signed off, deployed by an approver, confirmed'
+/>
+
+## Result
+
+- Every production release had a recorded sign-off and a deployment confirmation, following SOC 2 separation of duties.
+- Integration Manager moved from .NET 6, which is out of support, through .NET 8 to .NET 10.
+- Leadership had a weekly view of what shipped.

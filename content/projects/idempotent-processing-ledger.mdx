@@ -1,31 +1,39 @@
 export const meta = {
-  title: 'Idempotent processing ledger',
-  summary: 'TODO: one sentence on the outcome, for the card and link previews.',
-  client: 'TODO: generic description, e.g. a healthcare payment platform',
-  stack: ['TODO'],
-  order: 3
+  title: 'Idempotent reprocessing for a banking pipeline',
+  summary: 'Designed a processing ledger so re-running a failed batch stopped creating duplicate compliance cases, on a banking pipeline with a one-business-day SLA.',
+  client: 'A banking client on Integration Manager, a Key Systems integration platform',
+  stack: ['.NET', 'n8n', 'AWS Lambda'],
+  order: 2
 }
 
 {/* Confidentiality: no client names, client code, screenshots or data. */}
 
 ## Problem
 
-TODO: what was broken or missing, and who it hurt.
+Integration Manager processed a bank's payment and transaction files and uploaded customer cases into a third-party anti-money-laundering (AML) platform. It was the platform's most critical client and its largest by volume.
+
+When the bank submitted files late or a run failed, my team re-ran the affected batches. Re-running created duplicate customer cases in the compliance platform.
 
 ## Constraints
 
-TODO: what you couldn't change: deadlines, compliance, legacy systems, team size, budget.
+- **One business day, no matter what.** The SLA left no room for slow manual cleanup.
+- **Regulated banking data**, flowing into a compliance system the client relied on.
+- **Late files were normal.** Re-runs couldn't be avoided, so they had to be safe.
 
 ## What I did
 
-TODO: your decisions and the work, in a few short paragraphs or bullets.
+- Owned operations for the pipeline with my team: reprocessing and fixing failed runs, and re-running batches when files arrived late.
+- Traced the duplicate cases to batches being re-run over files that had already been uploaded.
+- Designed a processing ledger: a record of which files had already been processed, so a re-run picks up only what's missing. That makes reprocessing idempotent: running it twice has the same effect as running it once. A developer on the team implemented it.
+- Ran the integration in n8n after the platform's integrations moved off AWS Lambda.
 
 <Diagram
-  src='/projects/placeholder-architecture.svg'
-  alt='TODO: describe the architecture in one sentence for screen readers'
-  caption='TODO: architecture caption'
+  src='/projects/idempotent-processing-ledger/architecture.svg'
+  alt='Bank transaction files flow into Integration Manager on n8n; before upload, each file is checked against a processing ledger and only unprocessed files go to the third-party AML platform. Re-runs go through the same check.'
+  caption={'A re-run only uploads files the ledger hasn\'t seen'}
 />
 
 ## Result
 
-TODO: measurable outcomes where you have them (latency, error rate, deploy frequency, cost).
+- Re-running a batch no longer duplicated customer cases, so late files and failed runs could be handled within the SLA.
+- After the move from Lambda to n8n, a batch of about 10K transactions covering three days of activity finished in about a day without manual intervention, where Lambda had taken days.

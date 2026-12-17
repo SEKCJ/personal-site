@@ -1,31 +1,56 @@
 export const meta = {
-  title: 'Mobile app launch',
-  summary: 'TODO: one sentence on the outcome, for the card and link previews.',
-  client: 'TODO: generic description, e.g. a healthcare payment platform',
-  stack: ['TODO'],
-  order: 4
+  title: 'PickleUp: from code to the App Store and Google Play',
+  summary: 'Owned delivery end to end for PickleUp, a Key Systems app for pickleball players: AWS infrastructure, the containerized .NET APIs, Firebase sign-in and push notifications, and both store releases.',
+  client: 'PickleUp, a Key Systems product',
+  stack: ['React Native (Expo)', '.NET', 'Node.js', 'React', 'Postgres', 'Docker', 'AWS CloudFormation', 'Amazon ECS', 'Amazon RDS', 'Amazon CloudFront', 'Amazon SQS', 'Amazon CloudWatch', 'Firebase'],
+  order: 6
 }
 
 {/* Confidentiality: no client names, client code, screenshots or data. */}
 
 ## Problem
 
-TODO: what was broken or missing, and who it hurt.
+PickleUp brings pickleball players together around new locations and events. It's a React web UI, a .NET API, a Node.js project and a React Native mobile app. The product needed infrastructure, deployments, sign-in, notifications and a path through two app stores, with no one owning all of it.
 
 ## Constraints
 
-TODO: what you couldn't change: deadlines, compliance, legacy systems, team size, budget.
+- **Outsourced mobile development.** The mobile contractors were Spanish-speaking, and their engagement ended partway through.
+- **Two stores, two sets of rules.** iOS and Android each have their own signing, certificates and listing requirements, including privacy policies.
+- **A 2026 revival** meant catching up with current iOS SDK and App Store requirements.
 
 ## What I did
 
-TODO: your decisions and the work, in a few short paragraphs or bullets.
+### Infrastructure and deployment
+
+- Provisioned the infrastructure with CloudFormation: network security, database connectivity and content delivery.
+- Ran and troubleshot the containerized .NET API on ECS.
+- Set up CloudWatch alarms that analyzed system metrics and queried server logs, alerting through the company's internal channels.
+- Wrote deployment instructions for the whole platform: mobile app, .NET API and Node.js project.
+
+### Mobile release
+
+- Set up the iOS and Android builds: Xcode and Gradle configuration, package compatibility, App Store certificates and Android keystores.
+- Shipped to the App Store and Google Play, including store requirements such as privacy policies.
+- Coordinated with the mobile contractors in Spanish, then took over React Native development when their engagement ended.
+
+### Identity, messaging and integrations
+
+- Designed the Firebase project structure and set up Firebase Authentication with Google and Apple sign-in.
+- Built push notifications with Firebase Cloud Messaging, fed by SQS queues.
+- Configured Google APIs, including maps for location features.
+
+### 2026 revival
+
+- Ran vulnerability scanning and upgraded the platform's two .NET APIs, a microservices API and an identity and user-management API, from .NET 6 through 8 to 10.
 
 <Diagram
-  src='/projects/placeholder-architecture.svg'
-  alt='TODO: describe the architecture in one sentence for screen readers'
-  caption='TODO: architecture caption'
+  src='/projects/mobile-app-launch/architecture.svg'
+  alt='The React Native app and the React web UI, served through CloudFront, call .NET APIs on ECS backed by RDS Postgres; the app signs in with Firebase Auth, and notifications go from the APIs through SQS to Firebase Cloud Messaging. CloudWatch alarms watch metrics and logs.'
+  caption='PickleUp on AWS and Firebase'
 />
 
 ## Result
 
-TODO: measurable outcomes where you have them (latency, error rate, deploy frequency, cost).
+- Launched on the App Store and Google Play: about 1,000 downloads and about 100 users.
+- One person could deploy and operate the whole platform from written instructions.
+- Development resumed in 2026 on current iOS SDK and App Store requirements, on supported .NET versions.

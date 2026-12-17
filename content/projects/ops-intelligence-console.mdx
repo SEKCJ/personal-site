@@ -1,31 +1,50 @@
 export const meta = {
-  title: 'Ops intelligence console',
-  summary: 'TODO: one sentence on the outcome, for the card and link previews.',
-  client: 'TODO: generic description, e.g. a healthcare payment platform',
-  stack: ['TODO'],
-  order: 2
+  title: 'Ops Intelligence Console',
+  summary: 'Built solo: an internal platform covering about 20 clients and 136 repositories that tied support tickets, sprint work and billing together, and put vulnerability tracking and remediation in one view.',
+  client: 'Internal platform at Key Systems Consulting (built solo)',
+  stack: ['React', 'Material UI', '.NET', 'AWS', 'Terraform', 'n8n', 'Bitbucket Pipelines', 'Dependency-Track', 'Zendesk', 'Jira', 'QuickBooks'],
+  order: 5,
+  links: [
+    { label: 'Vulnerability management case study', href: '/projects/vulnerability-management-sbom/' }
+  ]
 }
 
 {/* Confidentiality: no client names, client code, screenshots or data. */}
 
 ## Problem
 
-TODO: what was broken or missing, and who it hurt.
+Billing decisions came from reading Zendesk tickets by hand, and leadership had no per-client view of profitability or of the unbilled work the team was absorbing.
+
+Vulnerability review took about half a day: opening each project, subproject and scanned version in Dependency-Track, then cross-checking Bitbucket commits against the last scan date to tell whether fixes were already waiting for release, and running manual scans where pipelines weren't enabled.
 
 ## Constraints
 
-TODO: what you couldn't change: deadlines, compliance, legacy systems, team size, budget.
+- **Six external services**, each with its own data model.
+- **Different contract models** in the same math: per-occurrence, time-and-materials, and an SLA-bound contract with different fee terms.
+- **Stale data looked current.** A vulnerability count from an old scan looks the same as a fresh one.
+- I built it alone, alongside my operations role.
 
 ## What I did
 
-TODO: your decisions and the work, in a few short paragraphs or bullets.
+- Built a full-stack internal platform, a React UI with Material UI and a .NET API on AWS, integrating six external services.
+- Provisioned its infrastructure in Terraform, including a new database server and VPC peering to a second database fed by n8n pipelines from Zendesk, Jira and QuickBooks.
+- **Profitability analytics:** linked Zendesk tickets to Jira story points to billing, showing revenue per story point, billable versus non-billable work, and a deficit view of unbilled effort.
+- **Root causes:** showed why tickets were non-billable, including defects carried over from the development phase.
+- **Vulnerability tracking:**
+  - findings per client and per repository, with the last-scan date so stale counts couldn't pass as current
+  - summary and detailed exports
+  - one-click Jira tickets with full findings for clients with a mapped Jira project
+  - on-demand scans that triggered Bitbucket pipelines to generate SBOMs into Dependency-Track, with live status
+- **Upgrade tracking:** flagged which client repositories needed npm or .NET upgrades.
 
 <Diagram
-  src='/projects/placeholder-architecture.svg'
-  alt='TODO: describe the architecture in one sentence for screen readers'
-  caption='TODO: architecture caption'
+  src='/projects/ops-intelligence-console/architecture.svg'
+  alt='n8n pipelines load Zendesk, Jira and QuickBooks data into a reporting database peered with the console database; a .NET API on AWS serves a React UI, triggers Bitbucket Pipelines to generate SBOMs into Dependency-Track, reads the findings back, and creates Jira remediation tickets.'
+  caption='Three business systems and a scanning pipeline behind one internal console'
 />
 
 ## Result
 
-TODO: measurable outcomes where you have them (latency, error rate, deploy frequency, cost).
+- Replaced a half-day manual vulnerability review with one view. I could select every client with outstanding vulnerabilities and export a status update, or create all their Jira tickets, in one pass.
+- Leadership used it to measure per-client profitability and decide where to stop absorbing unbilled work. It changed how the team handled requests, so client work stayed out of deficit.
+- It automated the manual parts of my own role: billing decisions, vulnerability tracking, upgrade planning and recurring status updates.
