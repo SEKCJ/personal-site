@@ -41,6 +41,9 @@ yarn-error.log*
 next-env.d.ts
 !.env.example
 
+# private list of client/vendor names the confidentiality check blocks
+/.confidential-terms.txt
+
 # terraform (state, plans, provider cache, local vars)
 .terraform/
 *.tfstate
@@ -52,6 +55,8 @@ crash.*.log
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
+# partial backend config: holds the account-specific state bucket name
+backend.hcl
 override.tf
 override.tf.json
 *_override.tf

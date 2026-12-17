@@ -1,0 +1,13 @@
+# Copy to .confidential-terms.txt (gitignored). One term per line, matched as
+# whole words, case-insensitive; a space also matches a line break. Lines
+# starting with # are comments.
+#
+# List every client, client product, vendor tied to a client, person and
+# internal hostname that must never appear on the site. Employers (JWEB, Key
+# Systems) and the products named publicly on purpose stay off this list.
+#
+# CI reads the same list from the CONFIDENTIAL_TERMS repository secret (also
+# add it under Dependabot secrets so Dependabot PRs pass).
+Example Client Bank
+Example Vendor
+internal.example.com
