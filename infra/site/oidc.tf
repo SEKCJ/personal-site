@@ -5,6 +5,21 @@ resource "aws_iam_openid_connect_provider" "github" {
   client_id_list = ["sts.amazonaws.com"]
 }
 
+# Repos with GitHub's immutable OIDC subjects send owner@<owner id>/name@<repo id>
+# instead of owner/name. The IDs never change, so a renamed repo, or a new repo
+# re-created under the old name, can't assume the role. Check which format a repo
+# uses with: gh api repos/<owner>/<name>/actions/oidc/customization/sub
+locals {
+  github_owner = split("/", var.github_repository)[0]
+  github_name  = split("/", var.github_repository)[1]
+
+  github_subject_repository = (
+    var.github_repository_ids == null
+    ? var.github_repository
+    : "${local.github_owner}@${var.github_repository_ids.owner}/${local.github_name}@${var.github_repository_ids.repository}"
+  )
+}
+
 data "aws_iam_policy_document" "deploy_trust" {
   statement {
     actions = ["sts:AssumeRoleWithWebIdentity"]
@@ -22,11 +37,11 @@ data "aws_iam_policy_document" "deploy_trust" {
 
     # Only workflow runs on this repo's deploy branch. A job that uses a GitHub
     # `environment:` gets a different subject (repo:<r>:environment:<e>) and
-    # would be refused; step 8's deploy job doesn't use one.
+    # would be refused; the deploy job doesn't use one.
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"]
+      values   = ["repo:${local.github_subject_repository}:ref:refs/heads/${var.github_branch}"]
     }
   }
 }

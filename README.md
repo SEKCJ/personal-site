@@ -138,7 +138,7 @@ Plus `CONFIDENTIAL_TERMS`, the contents of your `.confidential-terms.txt` (one t
 
 The deploy also refuses to run if `src/lib/site.ts` contains a `placeholder` value, so a stand-in contact detail can never go live.
 
-None of them grant access on their own, but they're stored as secrets so the public Actions logs mask them (the role ARN contains the account ID). Only workflow runs on `main` of the repository named in `terraform.tfvars` can assume the role. The deploy job fails early with a clear message if any are missing.
+None of them grant access on their own, but they're stored as secrets so the public Actions logs mask them (the role ARN contains the account ID). Only workflow runs on `main` of the repository named in `terraform.tfvars` can assume the role. If the repo uses GitHub's immutable OIDC subjects (`gh api repos/<owner>/<name>/actions/oidc/customization/sub` shows `"use_immutable_subject": true`), also set `github_repository_ids` in `terraform.tfvars` to the two numbers in its `sub_claim_prefix`; otherwise the deploy fails with "Not authorized to perform sts:AssumeRoleWithWebIdentity". The deploy job fails early with a clear message if any are missing.
 
 Recommended: protect `main` (require pull requests and the CI checks to pass), since every merge deploys.
 

@@ -2,6 +2,10 @@
 alert_email       = "you@example.com"
 github_repository = "SEKCJ/your-repo-name"
 
+# Only if `gh api repos/<owner>/<name>/actions/oidc/customization/sub` shows
+# "use_immutable_subject": true; the IDs are the numbers after each @ in sub_claim_prefix
+# github_repository_ids = { owner = 12345678, repository = 1234567890 }
+
 # Defaults, override if needed
 # domain_name        = "caesarjr.com"
 # region             = "us-east-2"

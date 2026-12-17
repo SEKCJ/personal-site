@@ -36,6 +36,15 @@ variable "github_repository" {
   }
 }
 
+variable "github_repository_ids" {
+  description = "Numeric GitHub IDs of the owner and the repo, for repos that use immutable OIDC subjects (see oidc.tf). null = the classic owner/name subject."
+  type = object({
+    owner      = number
+    repository = number
+  })
+  default = null
+}
+
 variable "github_branch" {
   description = "Only workflow runs on this branch can assume the deploy role."
   type        = string
