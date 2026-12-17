@@ -1,6 +1,13 @@
 import Link from 'next/link'
 import { StackList } from '@/components/stack-list'
+import { pageMetadata } from '@/lib/metadata'
 import { getProjects } from '@/lib/projects'
+
+export const metadata = pageMetadata({
+  title: 'Projects',
+  description: 'Case studies from platform engineering and delivery work: problem, constraints, what I did and the result.',
+  path: '/projects/'
+})
 
 // async Server Component: awaits the MDX imports at build time, ships plain HTML
 export default async function ProjectsPage () {
@@ -18,8 +25,8 @@ export default async function ProjectsPage () {
       <ul className='flex flex-col gap-4'>
         {projects.map(({ slug, meta }) => (
           <li key={slug}>
-            <article className='relative flex flex-col gap-3 rounded-lg border border-neutral-200 p-5 hover:border-neutral-400 dark:border-neutral-800 dark:hover:border-neutral-600'>
-              <h2 className='text-lg font-semibold tracking-tight'>
+            <article className='relative flex flex-col gap-3 group rounded-lg border border-neutral-200 p-5 transition-colors hover:border-accent-500 dark:border-neutral-800 dark:hover:border-accent-500'>
+              <h2 className='text-lg font-semibold tracking-tight group-hover:text-accent-700 dark:group-hover:text-accent-300'>
                 {/* The ::after overlay makes the whole card clickable while keeping one link per card */}
                 <Link href={`/projects/${slug}/`} className='rounded after:absolute after:inset-0 after:content-[""]'>
                   {meta.title}

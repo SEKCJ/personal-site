@@ -10,7 +10,7 @@ export function ContactLinks ({ className = '' }: Props) {
     <ul className={`flex flex-wrap gap-4 ${className}`}>
       {contactLinks.map(link => (
         <li key={link.label}>
-          <a href={link.href} className='rounded underline-offset-4 hover:text-neutral-900 hover:underline dark:hover:text-white'>
+          <a href={link.href} className='rounded underline-offset-4 hover:text-accent-700 hover:underline dark:hover:text-accent-300'>
             {link.label}
           </a>
         </li>

@@ -1,13 +1,15 @@
-import type { Metadata } from 'next'
 import type { MDXComponents } from 'mdx/types'
 import { Org, Role } from '@/components/resume'
+import { pageMetadata } from '@/lib/metadata'
 import { getResume } from '@/lib/resume'
 import { RESUME_PDF_PATH, site } from '@/lib/site'
 
-// Also becomes the PDF's document title. Full metadata comes in step 6.
-export const metadata: Metadata = {
-  title: `${site.name} – Resume`
-}
+// The <title> also becomes the PDF's document title
+export const metadata = pageMetadata({
+  title: 'Resume',
+  description: `Resume of ${site.name}, ${site.role.toLowerCase()}: AWS, Terraform, CI/CD, release governance and incident response. Web version and PDF download.`,
+  path: '/resume/'
+})
 
 // Tighter than the case-study styles: a resume is dense and has to print well
 const resumeComponents: MDXComponents = {
@@ -41,7 +43,7 @@ export default async function ResumePage () {
           <a
             href={RESUME_PDF_PATH}
             download
-            className='inline-flex items-center rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 print:hidden'
+            className='inline-flex items-center rounded-md bg-accent-700 px-4 py-2 text-sm font-medium text-white hover:bg-accent-800 dark:bg-accent-400 dark:text-neutral-950 dark:hover:bg-accent-300 print:hidden'
           >
             Download PDF
           </a>

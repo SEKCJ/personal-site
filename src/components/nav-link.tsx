@@ -18,7 +18,7 @@ export function NavLink ({ href, label }: NavItem) {
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className='rounded px-2 py-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 aria-[current=page]:text-neutral-900 aria-[current=page]:underline aria-[current=page]:underline-offset-4 dark:text-neutral-300 dark:hover:text-white dark:aria-[current=page]:text-white'
+      className='rounded px-2 py-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 aria-[current=page]:text-accent-700 aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8 dark:text-neutral-300 dark:hover:text-white dark:aria-[current=page]:text-accent-300'
     >
       {label}
     </Link>
