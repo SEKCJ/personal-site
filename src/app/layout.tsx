@@ -5,10 +5,17 @@ import { site } from '@/lib/site'
 import { themeInitScript } from '@/lib/theme'
 import './globals.css'
 
-// Placeholder; full titles, descriptions and Open Graph tags come in step 6
+// Defaults for every page. metadataBase turns relative URLs in metadata
+// (canonical, og:url, og:image) into absolute ones, which link previews require.
 export const metadata: Metadata = {
-  title: site.name,
-  description: 'Platform engineer: AWS, Terraform, release engineering, reliability'
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} – ${site.role}`,
+    // A page's `title: 'Resume'` renders as 'Resume | Caesar Juarez Jr.'
+    template: `%s | ${site.name}`
+  },
+  description: `${site.role}: AWS, Terraform, release engineering, reliability`,
+  authors: [{ name: site.name, url: site.url }]
 }
 
 export default function RootLayout ({ children }: LayoutProps<'/'>) {

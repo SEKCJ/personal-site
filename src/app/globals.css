@@ -1,5 +1,22 @@
 @import "tailwindcss";
 
+/* One accent colour for links, buttons, chips and highlights. Change the palette
+   here (orange, sky, teal, ...) and the whole site follows. Buttons use 700 with
+   white text, because lighter shades fail WCAG AA contrast (4.5:1). */
+@theme {
+  --color-accent-50: var(--color-orange-50);
+  --color-accent-100: var(--color-orange-100);
+  --color-accent-200: var(--color-orange-200);
+  --color-accent-300: var(--color-orange-300);
+  --color-accent-400: var(--color-orange-400);
+  --color-accent-500: var(--color-orange-500);
+  --color-accent-600: var(--color-orange-600);
+  --color-accent-700: var(--color-orange-700);
+  --color-accent-800: var(--color-orange-800);
+  --color-accent-900: var(--color-orange-900);
+  --color-accent-950: var(--color-orange-950);
+}
+
 /* dark: variants follow a .dark class on <html> (set by the theme script/toggle)
    instead of Tailwind's default prefers-color-scheme media query. Screen only:
    printing from dark mode must not produce white text on an unprinted background. */
@@ -30,7 +47,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sky-600);
+    outline: 2px solid var(--color-accent-600);
     outline-offset: 2px;
   }
 }
