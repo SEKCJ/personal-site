@@ -38,9 +38,11 @@ test.describe('resume PDF', () => {
     expect(pages).toBeGreaterThanOrEqual(1)
     expect(pages).toBeLessThanOrEqual(2)
 
-    // The document title is stored as UTF-16BE hex: <FEFF0043...>
-    const hex = pdf.match(/\/Title <FEFF([0-9A-F]+)>/)?.[1] ?? ''
-    const title = Buffer.from(hex, 'hex').swap16().toString('utf16le')
+    // The document title is a literal string, (Resume | ...), when it's plain
+    // ASCII, and UTF-16BE hex, <FEFF0043...>, when it has other characters
+    const literal = pdf.match(/\/Title \(([^)]*)\)/)?.[1]
+    const hex = pdf.match(/\/Title <FEFF([0-9A-F]+)>/)?.[1]
+    const title = literal ?? Buffer.from(hex ?? '', 'hex').swap16().toString('utf16le')
     expect(title).toContain(site.name)
   })
 })

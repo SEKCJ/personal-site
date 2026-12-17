@@ -57,3 +57,24 @@ test.describe('case study pages', () => {
     await expect(page).toHaveURL(/\/projects\/$/)
   })
 })
+
+test.describe('case study links', () => {
+  test('external links open the right https URL without passing the opener', async ({ page }) => {
+    await page.goto('/projects/webhook-engine-rebuild/')
+    const link = page.getByRole('list', { name: 'Project links' }).getByRole('link', { name: /butler-aws on npm/ })
+    await expect(link).toHaveAttribute('href', 'https://www.npmjs.com/package/@jweb-development/butler-aws')
+    await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
+  test('links to other pages on the site navigate there', async ({ page }) => {
+    await page.goto('/projects/vulnerability-management-sbom/')
+    await page.getByRole('list', { name: 'Project links' }).getByRole('link', { name: 'Ops Intelligence Console' }).click()
+    await expect(page).toHaveURL(/\/projects\/ops-intelligence-console\/$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ops Intelligence Console')
+  })
+
+  test('case studies without links show no link list', async ({ page }) => {
+    await page.goto('/projects/mobile-app-launch/')
+    await expect(page.getByRole('list', { name: 'Project links' })).toHaveCount(0)
+  })
+})
