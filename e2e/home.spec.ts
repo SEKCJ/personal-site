@@ -8,7 +8,7 @@ test.describe('home page', () => {
   test('shows the headline as the only h1', async ({ page }) => {
     const h1 = page.getByRole('heading', { level: 1 })
     await expect(h1).toHaveCount(1)
-    await expect(h1).toHaveText('Platform engineer: AWS, Terraform, release engineering, reliability')
+    await expect(h1).toHaveText('Platform Engineer | AWS, Terraform, Release Engineering & Reliability')
   })
 
   test('links to projects and resume', async ({ page }) => {

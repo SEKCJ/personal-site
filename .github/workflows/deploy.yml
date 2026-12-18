@@ -54,8 +54,8 @@ jobs:
           VAR_AWS_SITE_BUCKET: ${{ secrets.AWS_SITE_BUCKET }}
           VAR_AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
 
-      # site.email is a placeholder until the dedicated inbox exists; a mailto to
-      # someone else's address must never go live
+      # Stand-in contact details (e.g. a placeholder email) must never go live:
+      # a mailto to someone else's address would send recruiters elsewhere
       - name: Refuse placeholder contact details
         run: |
           if grep -n "placeholder" src/lib/site.ts; then

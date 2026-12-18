@@ -3,7 +3,7 @@ export const site = {
   name: 'Caesar Juarez Jr.',
   // Used for absolute URLs in Open Graph tags, canonical links, the sitemap and robots.txt
   url: 'https://caesarjr.com',
-  role: 'Platform engineer',
+  role: 'Platform Engineer',
   email: 'hello@caesarjr.com',
   linkedin: 'https://www.linkedin.com/in/cesar-juarez/',
   github: 'https://github.com/SEKCJ'

@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     // A page's `title: 'Resume'` renders as 'Resume | Caesar Juarez Jr.'
     template: `%s | ${site.name}`
   },
-  description: `${site.role}: AWS, Terraform, release engineering, reliability`,
+  description: `${site.role} | AWS, Terraform, Release Engineering & Reliability`,
   authors: [{ name: site.name, url: site.url }]
 }
 

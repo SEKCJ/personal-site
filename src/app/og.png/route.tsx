@@ -10,6 +10,6 @@ export function GET () {
   return ogCard({
     eyebrow: site.role,
     title: site.name,
-    subtitle: 'AWS, Terraform, release engineering, reliability'
+    subtitle: 'AWS, Terraform, Release Engineering & Reliability'
   })
 }
